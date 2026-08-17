@@ -51,16 +51,10 @@ class PropertiesController < ApplicationController
   end
 
   def favorite
-    favorite = current_user.favorites.find_by(property: @property)
+    result = FavoriteToggleService.call(current_user, @property)
+    response_status = result[:status] == "added" ? :created : :ok
 
-    if favorite
-      favorite.destroy!
-      render json: { status: "removed", message: "Removido dos favoritos" }
-    else
-      current_user.favorites.create!(property: @property)
-      render json: { status: "added", message: "Adicionado aos favoritos" },
-             status: :created
-    end
+    render json: result, status: response_status
   rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotUnique
     render json: { status: "error", message: "Não foi possível atualizar o favorito" },
            status: :unprocessable_content

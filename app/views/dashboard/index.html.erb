@@ -7,13 +7,13 @@
   <div class="dashboard-cards">
     <article class="card-stat card-stat-total">
       <h2>Total de imóveis</h2>
-      <p class="card-stat-value"><%= @total_properties %></p>
+      <p class="card-stat-value"><%= @stats[:total] %></p>
     </article>
 
     <% Property.statuses.keys.each do |status| %>
       <article class="card-stat card-stat-<%= status %>">
         <h2><%= status.humanize %></h2>
-        <p class="card-stat-value"><%= @properties_by_status.fetch(status, 0) %></p>
+        <p class="card-stat-value"><%= @stats[:by_status].fetch(status, 0) %></p>
       </article>
     <% end %>
   </div>

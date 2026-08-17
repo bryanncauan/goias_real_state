@@ -7,12 +7,12 @@
   <div class="dashboard-cards">
     <article class="card-stat card-stat-total">
       <h2>Meus imóveis</h2>
-      <p class="card-stat-value"><%= @my_total_properties %></p>
+      <p class="card-stat-value"><%= @stats[:total] %></p>
     </article>
 
     <article class="card-stat card-stat-available">
       <h2>Imóveis disponíveis</h2>
-      <p class="card-stat-value"><%= @my_available_properties %></p>
+      <p class="card-stat-value"><%= @stats[:available] %></p>
     </article>
   </div>
 
