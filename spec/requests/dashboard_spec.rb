@@ -18,7 +18,9 @@ RSpec.describe "Dashboard", type: :request do
         "dashboard-cards",
         "Total de imóveis",
         "card-stat-value\">2",
-        "adminPropertiesChart"
+        "adminPropertiesChart",
+        "data-controller=\"dashboard\"",
+        "data-dashboard-target=\"canvas\""
       )
     end
 

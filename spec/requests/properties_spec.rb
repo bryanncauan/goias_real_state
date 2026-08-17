@@ -39,6 +39,7 @@ RSpec.describe "Properties", type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Casa no Centro", property.broker.name)
       expect(response.body).to include("Favoritar", "data-turbo=\"false\"")
+      expect(response.body).not_to include("data-controller=\"favorite\"")
       expect(response.body).not_to include("Editar", "Excluir")
     end
   end
@@ -70,6 +71,12 @@ RSpec.describe "Properties", type: :request do
       get property_path(property)
 
       expect(response.body).to include("Editar", "Excluir")
+      expect(response.body).to include(
+        "data-controller=\"favorite\"",
+        "data-favorite-property-id-value=\"#{property.id}\"",
+        "favorite#toggle",
+        "data-favorite-target=\"button\""
+      )
     end
 
     it "hides edit and delete actions from another broker" do
@@ -142,6 +149,9 @@ RSpec.describe "Properties", type: :request do
         "Detalhes e valores",
         "Endereço",
         "zipcode-input",
+        "data-controller=\"address\"",
+        "data-address-target=\"zipCode\"",
+        "blur-&gt;address#fetchAddress",
         "Salvar Imóvel"
       )
       expect(response.body).to include("required=\"required\"", "step=\"0.01\"")

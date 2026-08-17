@@ -38,13 +38,18 @@
     <%= link_to "Voltar para imóveis", properties_path, class: "button button-secondary" %>
 
     <% if user_signed_in? %>
-      <button type="button"
-              class="button favorite-button"
-              data-turbo="false"
-              data-property-id="<%= @property.id %>"
-              data-favorite-url="<%= favorite_property_path(@property) %>">
-        Favoritar
-      </button>
+      <div class="favorite-control"
+           data-controller="favorite"
+           data-favorite-property-id-value="<%= @property.id %>">
+        <button type="button"
+                class="button favorite-button"
+                aria-pressed="false"
+                data-turbo="false"
+                data-favorite-target="button"
+                data-action="click->favorite#toggle">
+          Favoritar
+        </button>
+      </div>
     <% else %>
       <%= link_to "Favoritar",
                   new_user_session_path,

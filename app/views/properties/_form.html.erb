@@ -1,4 +1,4 @@
-<%= form_with(model: property, local: true, class: "property-form") do |f| %>
+<%= form_with(model: property, local: true, class: "property-form", data: { controller: "address" }) do |f| %>
   <% if property.errors.any? %>
     <section class="form-errors" role="alert" aria-labelledby="form-errors-title">
       <h2 id="form-errors-title">
@@ -74,7 +74,9 @@
     <div class="form-grid">
       <div class="form-group form-group-wide">
         <%= f.label :address_street, "Rua" %>
-        <%= f.text_field :address_street, required: true %>
+        <%= f.text_field :address_street,
+                         required: true,
+                         data: { address_target: "street" } %>
       </div>
 
       <div class="form-group">
@@ -84,12 +86,16 @@
 
       <div class="form-group">
         <%= f.label :address_neighborhood, "Bairro" %>
-        <%= f.text_field :address_neighborhood, required: true %>
+        <%= f.text_field :address_neighborhood,
+                         required: true,
+                         data: { address_target: "neighborhood" } %>
       </div>
 
       <div class="form-group">
         <%= f.label :address_city, "Cidade" %>
-        <%= f.text_field :address_city, required: true %>
+        <%= f.text_field :address_city,
+                         required: true,
+                         data: { address_target: "city" } %>
       </div>
 
       <div class="form-group">
@@ -98,7 +104,8 @@
                          required: true,
                          maxlength: 2,
                          pattern: "[A-Za-z]{2}",
-                         title: "Informe a sigla do estado com duas letras" %>
+                         title: "Informe a sigla do estado com duas letras",
+                         data: { address_target: "state" } %>
       </div>
 
       <div class="form-group">
@@ -109,7 +116,11 @@
                          inputmode: "numeric",
                          autocomplete: "postal-code",
                          pattern: "[0-9]{5}-?[0-9]{3}",
-                         title: "Informe um CEP válido" %>
+                         title: "Informe um CEP válido",
+                         data: {
+                           address_target: "zipCode",
+                           action: "blur->address#fetchAddress"
+                         } %>
       </div>
     </div>
   </fieldset>

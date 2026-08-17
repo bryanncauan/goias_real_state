@@ -7,7 +7,6 @@ class PropertiesController < ApplicationController
   def index
     @q = Property.ransack(params[:q])
     @properties = @q.result(distinct: true)
-                    .includes(:broker)
                     .order(created_at: :desc)
                     .page(params[:page])
                     .per(12)
@@ -46,7 +45,6 @@ class PropertiesController < ApplicationController
 
   def my_properties
     @properties = current_user.properties
-                              .includes(:broker)
                               .order(created_at: :desc)
                               .page(params[:page])
                               .per(10)
