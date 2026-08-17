@@ -1,6 +1,25 @@
-<article>
-  <h2><%= link_to property.title, property %></h2>
-  <p><%= property.formatted_price %></p>
-  <p><%= property.address_city %> - <%= property.address_state %></p>
-  <p>Corretor: <%= property.broker.name %></p>
+<article class="property-card" id="<%= dom_id(property) %>">
+  <div class="property-card-content">
+    <header class="property-card-header">
+      <span class="property-status"><%= property.status.humanize %></span>
+      <h2 class="property-card-title"><%= property.title %></h2>
+    </header>
+
+    <p class="property-card-price"><%= property.formatted_price %></p>
+    <p class="property-card-location">
+      <%= property.address_city %> - <%= property.address_state %>
+    </p>
+
+    <ul class="property-card-features" aria-label="Características do imóvel">
+      <li><strong><%= property.bedrooms %></strong> quartos</li>
+      <li><strong><%= property.bathrooms %></strong> banheiros</li>
+      <li><strong><%= property.area %></strong> m²</li>
+    </ul>
+
+    <footer class="property-card-footer">
+      <%= link_to "Ver detalhes",
+                  property_path(property),
+                  class: "button button-primary" %>
+    </footer>
+  </div>
 </article>

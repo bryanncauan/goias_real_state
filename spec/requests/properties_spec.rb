@@ -20,11 +20,72 @@ RSpec.describe "Properties", type: :request do
       expect(response.body).not_to include("Sítio afastado")
     end
 
+    it "renders the public navigation and all search filters" do
+      get properties_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("Entrar", "Criar conta")
+      expect(response.body).to include(
+        "q_title_cont",
+        "q_address_city_cont",
+        "q_status_eq",
+        "properties-grid"
+      )
+    end
+
     it "shows a property without authentication" do
       get property_path(property)
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Casa no Centro", property.broker.name)
+      expect(response.body).to include("Favoritar", "data-turbo=\"false\"")
+      expect(response.body).not_to include("Editar", "Excluir")
+    end
+  end
+
+  describe "conditional navigation" do
+    it "shows broker links but hides administrator links" do
+      sign_in broker
+
+      get properties_path
+
+      expect(response.body).to include("Meu Painel", "Cadastrar Imóvel", "Meus Imóveis")
+      expect(response.body).not_to include("Dashboard Admin", "Painel Sidekiq")
+    end
+
+    it "shows administrator links but hides broker links" do
+      sign_in admin
+
+      get properties_path
+
+      expect(response.body).to include("Dashboard Admin", "Painel Sidekiq")
+      expect(response.body).not_to include("Meu Painel", "Cadastrar Imóvel")
+    end
+  end
+
+  describe "conditional management actions" do
+    it "shows edit and delete actions to the property's broker" do
+      sign_in broker
+
+      get property_path(property)
+
+      expect(response.body).to include("Editar", "Excluir")
+    end
+
+    it "hides edit and delete actions from another broker" do
+      sign_in other_broker
+
+      get property_path(property)
+
+      expect(response.body).not_to include("Editar", "Excluir")
+    end
+
+    it "shows edit and delete actions to an administrator" do
+      sign_in admin
+
+      get property_path(property)
+
+      expect(response.body).to include("Editar", "Excluir")
     end
   end
 
@@ -58,6 +119,12 @@ RSpec.describe "Properties", type: :request do
       end.not_to change(Property, :count)
 
       expect(response).to redirect_to(root_path)
+
+      follow_redirect!
+      expect(response.body).to include(
+        "flash-alert",
+        "Acesso restrito a corretores e administradores."
+      )
     end
   end
 

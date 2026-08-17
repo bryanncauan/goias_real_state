@@ -1,23 +1,53 @@
-<header>
-  <h1>Goiás Real Estate</h1>
-  <% if user_signed_in? %>
-    <p>Olá, <%= current_user.name %>.</p>
-    <%= button_to "Sair", destroy_user_session_path, method: :delete %>
-  <% else %>
-    <%= link_to "Entrar", new_user_session_path %>
-    <%= link_to "Criar conta", new_user_registration_path %>
-  <% end %>
-</header>
+<section class="properties-page" aria-labelledby="properties-title">
+  <header class="page-header">
+    <h1 id="properties-title">Imóveis disponíveis</h1>
+    <p>Encontre casas, apartamentos, imóveis comerciais e terrenos em Goiás.</p>
+  </header>
 
-<main>
-  <h1>Imóveis</h1>
+  <div class="properties-layout">
+    <aside class="properties-filters" aria-label="Filtros de imóveis">
+      <h2>Filtrar imóveis</h2>
 
-  <%= search_form_for @q do |form| %>
-    <%= form.label :title_or_address_city_or_address_neighborhood_cont, "Buscar" %>
-    <%= form.search_field :title_or_address_city_or_address_neighborhood_cont %>
-    <%= form.submit "Pesquisar" %>
-  <% end %>
+      <%= search_form_for @q, html: { class: "filter-form" } do |form| %>
+        <div class="form-group">
+          <%= form.label :title_cont, "Título" %>
+          <%= form.search_field :title_cont, placeholder: "Ex.: Casa com piscina" %>
+        </div>
 
-  <%= render @properties %>
-  <%= paginate @properties %>
-</main>
+        <div class="form-group">
+          <%= form.label :address_city_cont, "Cidade" %>
+          <%= form.search_field :address_city_cont, placeholder: "Ex.: Goiânia" %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :status_eq, "Status" %>
+          <%= form.select :status_eq,
+                          Property.statuses.keys.map { |status| [status.humanize, status] },
+                          { include_blank: "Todos os status" } %>
+        </div>
+
+        <div class="filter-actions">
+          <%= form.submit "Filtrar", class: "button button-primary" %>
+          <%= link_to "Limpar filtros", properties_path, class: "button button-secondary" %>
+        </div>
+      <% end %>
+    </aside>
+
+    <div class="properties-results">
+      <div class="properties-grid">
+        <%= render @properties %>
+      </div>
+
+      <% if @properties.any? %>
+        <nav class="pagination-container" aria-label="Paginação de imóveis">
+          <%= paginate @properties %>
+        </nav>
+      <% else %>
+        <div class="empty-state">
+          <h2>Nenhum imóvel encontrado</h2>
+          <p>Tente remover ou alterar algum dos filtros da busca.</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+<nav class="navbar" aria-label="Navegação principal">
+  <div class="navbar-container">
+    <%= link_to "Goiás Real Estate", root_path, class: "navbar-brand" %>
+
+    <div class="navbar-menu">
+      <ul class="navbar-links">
+        <li><%= link_to "Imóveis", properties_path, class: "navbar-link" %></li>
+
+        <% if user_signed_in? %>
+          <% if is_admin? %>
+            <li><%= link_to "Dashboard Admin", admin_dashboard_path, class: "navbar-link" %></li>
+            <li><%= link_to "Painel Sidekiq", sidekiq_web_path, class: "navbar-link" %></li>
+          <% elsif is_broker? %>
+            <li><%= link_to "Meu Painel", broker_dashboard_path, class: "navbar-link" %></li>
+            <li><%= link_to "Meus Imóveis", my_properties_properties_path, class: "navbar-link" %></li>
+            <li><%= link_to "Cadastrar Imóvel", new_property_path, class: "navbar-link" %></li>
+          <% end %>
+        <% end %>
+      </ul>
+
+      <div class="navbar-account">
+        <% if user_signed_in? %>
+          <span class="navbar-user">Olá, <%= current_user.name %></span>
+          <%= button_to "Sair",
+                        destroy_user_session_path,
+                        method: :delete,
+                        class: "navbar-logout" %>
+        <% else %>
+          <%= link_to "Entrar", new_user_session_path, class: "navbar-link" %>
+          <%= link_to "Criar conta", new_user_registration_path, class: "navbar-link navbar-link-primary" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>

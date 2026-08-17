@@ -1,0 +1,9 @@
+<div class="flash-container" aria-live="polite" aria-atomic="true">
+  <% flash.each do |type, message| %>
+    <% next if message.blank? %>
+
+    <div class="flash flash-<%= type %>" role="<%= type.to_s == "alert" ? "alert" : "status" %>">
+      <%= message %>
+    </div>
+  <% end %>
+</div>

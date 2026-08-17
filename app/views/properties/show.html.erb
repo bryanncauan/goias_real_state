@@ -1,12 +1,66 @@
-<main>
-  <h1><%= @property.title %></h1>
-  <p><%= @property.description %></p>
-  <p><strong>Preço:</strong> <%= @property.formatted_price %></p>
-  <p><strong>Endereço:</strong> <%= @property.full_address %></p>
-  <p><strong>Quartos:</strong> <%= @property.bedrooms %></p>
-  <p><strong>Banheiros:</strong> <%= @property.bathrooms %></p>
-  <p><strong>Área:</strong> <%= @property.area %> m²</p>
-  <p><strong>Corretor:</strong> <%= @property.broker.name %></p>
+<article class="property-details" id="<%= dom_id(@property) %>">
+  <header class="property-details-header">
+    <div>
+      <span class="property-status"><%= @property.status.humanize %></span>
+      <h1><%= @property.title %></h1>
+      <p class="property-location"><%= @property.address_city %> - <%= @property.address_state %></p>
+    </div>
+    <p class="property-price"><%= @property.formatted_price %></p>
+  </header>
 
-  <%= link_to "Voltar", properties_path %>
-</main>
+  <section class="property-description" aria-labelledby="description-title">
+    <h2 id="description-title">Descrição</h2>
+    <p><%= @property.description %></p>
+  </section>
+
+  <section class="property-information" aria-labelledby="information-title">
+    <h2 id="information-title">Informações do imóvel</h2>
+    <dl class="property-information-grid">
+      <div><dt>Tipo</dt><dd><%= @property.property_type.humanize %></dd></div>
+      <div><dt>Status</dt><dd><%= @property.status.humanize %></dd></div>
+      <div><dt>Quartos</dt><dd><%= @property.bedrooms %></dd></div>
+      <div><dt>Banheiros</dt><dd><%= @property.bathrooms %></dd></div>
+      <div><dt>Área</dt><dd><%= @property.area %> m²</dd></div>
+      <div><dt>Corretor responsável</dt><dd><%= @property.broker.name %></dd></div>
+    </dl>
+  </section>
+
+  <section class="property-address" aria-labelledby="address-title">
+    <h2 id="address-title">Endereço</h2>
+    <address><%= @property.full_address %></address>
+
+    <% if @property.latitude.present? && @property.longitude.present? %>
+      <p>Coordenadas: <%= @property.latitude %>, <%= @property.longitude %></p>
+    <% end %>
+  </section>
+
+  <footer class="property-actions">
+    <%= link_to "Voltar para imóveis", properties_path, class: "button button-secondary" %>
+
+    <% if user_signed_in? %>
+      <button type="button"
+              class="button favorite-button"
+              data-turbo="false"
+              data-property-id="<%= @property.id %>"
+              data-favorite-url="<%= favorite_property_path(@property) %>">
+        Favoritar
+      </button>
+    <% else %>
+      <%= link_to "Favoritar",
+                  new_user_session_path,
+                  class: "button favorite-button",
+                  data: { turbo: false } %>
+    <% end %>
+
+    <% if is_admin? || (is_broker? && current_user.id == @property.broker_id) %>
+      <%= link_to "Editar",
+                  edit_property_path(@property),
+                  class: "button button-primary" %>
+      <%= button_to "Excluir",
+                    property_path(@property),
+                    method: :delete,
+                    class: "button button-danger",
+                    form: { data: { turbo_confirm: "Tem certeza que deseja excluir este imóvel?" } } %>
+    <% end %>
+  </footer>
+</article>
