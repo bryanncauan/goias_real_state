@@ -1,6 +1,57 @@
-<section class="properties-page">
-  <h1>Meus imóveis</h1>
-  <%= render @properties %>
-  <%= paginate @properties %>
-  <%= link_to "Novo imóvel", new_property_path %>
+<section class="properties-page" aria-labelledby="my-properties-title">
+  <header class="page-header page-header-actions">
+    <div>
+      <h1 id="my-properties-title">Meus Imóveis</h1>
+      <p>Gerencie os imóveis cadastrados em sua conta.</p>
+    </div>
+    <%= link_to "Cadastrar Novo Imóvel", new_property_path, class: "btn btn-primary" %>
+  </header>
+
+  <div class="table-container">
+    <table class="properties-table">
+      <caption class="visually-hidden">Lista de imóveis cadastrados pelo corretor</caption>
+      <thead>
+        <tr>
+          <th scope="col">Título</th>
+          <th scope="col">Tipo</th>
+          <th scope="col">Preço</th>
+          <th scope="col">Status</th>
+          <th scope="col">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if @properties.any? %>
+          <% @properties.each do |property| %>
+            <tr>
+              <td><%= property.title %></td>
+              <td><%= property.property_type.humanize %></td>
+              <td><%= property.formatted_price %></td>
+              <td><span class="status status-<%= property.status %>"><%= property.status.humanize %></span></td>
+              <td>
+                <div class="table-actions">
+                  <%= link_to "Ver", property_path(property), class: "btn btn-small" %>
+                  <%= link_to "Editar", edit_property_path(property), class: "btn btn-small" %>
+                  <%= button_to "Excluir",
+                                property_path(property),
+                                method: :delete,
+                                class: "btn btn-small btn-danger",
+                                form: { data: { turbo_confirm: "Tem certeza que deseja excluir este imóvel?" } } %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        <% else %>
+          <tr>
+            <td colspan="5" class="empty-table-message">
+              Você ainda não cadastrou nenhum imóvel.
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <nav class="pagination-container" aria-label="Paginação dos meus imóveis">
+    <%= paginate @properties %>
+  </nav>
 </section>

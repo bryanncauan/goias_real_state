@@ -1,5 +1,26 @@
-<section class="dashboard-page">
-  <h1>Dashboard do corretor</h1>
-  <p>Meus imóveis: <%= @my_total_properties %></p>
-  <p>Disponíveis: <%= @my_available_properties %></p>
+<section class="dashboard-page" aria-labelledby="broker-dashboard-title">
+  <header class="page-header">
+    <h1 id="broker-dashboard-title">Dashboard do Corretor</h1>
+    <p>Acompanhe seus anúncios e mantenha o catálogo sempre atualizado.</p>
+  </header>
+
+  <div class="dashboard-cards">
+    <article class="card-stat card-stat-total">
+      <h2>Meus imóveis</h2>
+      <p class="card-stat-value"><%= @my_total_properties %></p>
+    </article>
+
+    <article class="card-stat card-stat-available">
+      <h2>Imóveis disponíveis</h2>
+      <p class="card-stat-value"><%= @my_available_properties %></p>
+    </article>
+  </div>
+
+  <aside class="dashboard-callout">
+    <div>
+      <h2>Tem um novo imóvel para anunciar?</h2>
+      <p>Cadastre-o agora para disponibilizá-lo aos seus clientes.</p>
+    </div>
+    <%= link_to "Cadastrar Novo Imóvel", new_property_path, class: "btn btn-primary" %>
+  </aside>
 </section>

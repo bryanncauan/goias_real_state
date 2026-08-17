@@ -1,5 +1,14 @@
-<section class="property-form-page">
-  <h1>Novo imóvel</h1>
+<section class="property-form-page" aria-labelledby="new-property-title">
+  <header class="page-header">
+    <h1 id="new-property-title">Cadastrar Novo Imóvel</h1>
+    <p>Preencha as informações abaixo para adicionar um imóvel ao catálogo.</p>
+  </header>
+
   <%= render "form", property: @property %>
-  <%= link_to "Voltar", properties_path %>
+
+  <footer class="page-actions">
+    <%= link_to "Voltar para meus imóveis",
+                my_properties_properties_path,
+                class: "btn btn-secondary" %>
+  </footer>
 </section>

@@ -1,7 +1,9 @@
-<%= form_with model: property do |form| %>
+<%= form_with(model: property, local: true, class: "property-form") do |f| %>
   <% if property.errors.any? %>
-    <section aria-label="Erros de validação">
-      <h2><%= pluralize(property.errors.count, "erro") %> impediram o cadastro:</h2>
+    <section class="form-errors" role="alert" aria-labelledby="form-errors-title">
+      <h2 id="form-errors-title">
+        <%= pluralize(property.errors.count, "erro") %> impediram que o imóvel fosse salvo
+      </h2>
       <ul>
         <% property.errors.full_messages.each do |message| %>
           <li><%= message %></li>
@@ -10,20 +12,109 @@
     </section>
   <% end %>
 
-  <p><%= form.label :title, "Título" %><br><%= form.text_field :title, required: true %></p>
-  <p><%= form.label :description, "Descrição" %><br><%= form.text_area :description, required: true %></p>
-  <p><%= form.label :price, "Preço" %><br><%= form.number_field :price, min: 0, step: 0.01, required: true %></p>
-  <p><%= form.label :property_type, "Tipo" %><br><%= form.select :property_type, Property.property_types.keys %></p>
-  <p><%= form.label :status, "Status" %><br><%= form.select :status, Property.statuses.keys %></p>
-  <p><%= form.label :bedrooms, "Quartos" %><br><%= form.number_field :bedrooms, min: 0 %></p>
-  <p><%= form.label :bathrooms, "Banheiros" %><br><%= form.number_field :bathrooms, min: 0 %></p>
-  <p><%= form.label :area, "Área (m²)" %><br><%= form.number_field :area, min: 0, step: 0.01, required: true %></p>
-  <p><%= form.label :address_street, "Rua" %><br><%= form.text_field :address_street, required: true %></p>
-  <p><%= form.label :address_number, "Número" %><br><%= form.text_field :address_number %></p>
-  <p><%= form.label :address_neighborhood, "Bairro" %><br><%= form.text_field :address_neighborhood, required: true %></p>
-  <p><%= form.label :address_city, "Cidade" %><br><%= form.text_field :address_city, required: true %></p>
-  <p><%= form.label :address_state, "Estado" %><br><%= form.text_field :address_state, required: true %></p>
-  <p><%= form.label :address_zip_code, "CEP" %><br><%= form.text_field :address_zip_code, required: true %></p>
+  <fieldset class="form-section">
+    <legend>Informações básicas</legend>
 
-  <%= form.submit %>
+    <div class="form-group">
+      <%= f.label :title, "Título" %>
+      <%= f.text_field :title, required: true, maxlength: 255 %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :description, "Descrição" %>
+      <%= f.text_area :description, required: true, rows: 8 %>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-section">
+    <legend>Detalhes e valores</legend>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <%= f.label :price, "Preço" %>
+        <%= f.number_field :price, required: true, min: 0.01, step: 0.01 %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :area, "Área (m²)" %>
+        <%= f.number_field :area, required: true, min: 0.01, step: 0.01 %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :bedrooms, "Quartos" %>
+        <%= f.number_field :bedrooms, required: true, min: 0, step: 1 %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :bathrooms, "Banheiros" %>
+        <%= f.number_field :bathrooms, required: true, min: 0, step: 1 %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :status, "Status" %>
+        <%= f.select :status,
+                     Property.statuses.keys.map { |status| [status.humanize, status] },
+                     {},
+                     required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :property_type, "Tipo do imóvel" %>
+        <%= f.select :property_type,
+                     Property.property_types.keys.map { |type| [type.humanize, type] },
+                     {},
+                     required: true %>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-section">
+    <legend>Endereço</legend>
+
+    <div class="form-grid">
+      <div class="form-group form-group-wide">
+        <%= f.label :address_street, "Rua" %>
+        <%= f.text_field :address_street, required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :address_number, "Número" %>
+        <%= f.text_field :address_number %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :address_neighborhood, "Bairro" %>
+        <%= f.text_field :address_neighborhood, required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :address_city, "Cidade" %>
+        <%= f.text_field :address_city, required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :address_state, "Estado (UF)" %>
+        <%= f.text_field :address_state,
+                         required: true,
+                         maxlength: 2,
+                         pattern: "[A-Za-z]{2}",
+                         title: "Informe a sigla do estado com duas letras" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :address_zip_code, "CEP" %>
+        <%= f.text_field :address_zip_code,
+                         id: "zipcode-input",
+                         required: true,
+                         inputmode: "numeric",
+                         autocomplete: "postal-code",
+                         pattern: "[0-9]{5}-?[0-9]{3}",
+                         title: "Informe um CEP válido" %>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="form-actions">
+    <%= f.submit "Salvar Imóvel", class: "btn btn-primary" %>
+  </div>
 <% end %>

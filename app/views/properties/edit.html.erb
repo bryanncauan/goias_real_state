@@ -1,5 +1,12 @@
-<section class="property-form-page">
-  <h1>Editar imóvel</h1>
+<section class="property-form-page" aria-labelledby="edit-property-title">
+  <header class="page-header">
+    <h1 id="edit-property-title">Editar Imóvel</h1>
+    <p>Atualize as informações de <strong><%= @property.title %></strong>.</p>
+  </header>
+
   <%= render "form", property: @property %>
-  <%= link_to "Voltar", @property %>
+
+  <footer class="page-actions">
+    <%= link_to "Voltar para o imóvel", property_path(@property), class: "btn btn-secondary" %>
+  </footer>
 </section>

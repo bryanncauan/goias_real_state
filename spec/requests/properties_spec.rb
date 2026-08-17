@@ -128,6 +128,33 @@ RSpec.describe "Properties", type: :request do
     end
   end
 
+  describe "property forms" do
+    before { sign_in broker }
+
+    it "renders the new form with grouped fields and native HTML validation" do
+      get new_property_path
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(
+        "Cadastrar Novo Imóvel",
+        "property-form",
+        "Informações básicas",
+        "Detalhes e valores",
+        "Endereço",
+        "zipcode-input",
+        "Salvar Imóvel"
+      )
+      expect(response.body).to include("required=\"required\"", "step=\"0.01\"")
+    end
+
+    it "reuses the form when editing an owned property" do
+      get edit_property_path(property)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("Editar Imóvel", "property-form", property.title)
+    end
+  end
+
   describe "management authorization" do
     it "lets a broker update their own property" do
       sign_in broker
@@ -175,6 +202,15 @@ RSpec.describe "Properties", type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(property.title)
       expect(response.body).not_to include(other_property.title)
+      expect(response.body).to include(
+        "properties-table",
+        "Tipo",
+        "Preço",
+        "Status",
+        "Ver",
+        "Editar",
+        "Excluir"
+      )
     end
   end
 

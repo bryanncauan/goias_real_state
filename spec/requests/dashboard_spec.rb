@@ -13,7 +13,13 @@ RSpec.describe "Dashboard", type: :request do
       get admin_dashboard_path
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Total de imóveis: 2")
+      expect(response.body).to include(
+        "Dashboard Administrativo",
+        "dashboard-cards",
+        "Total de imóveis",
+        "card-stat-value\">2",
+        "adminPropertiesChart"
+      )
     end
 
     it "denies access to viewers" do
@@ -35,7 +41,14 @@ RSpec.describe "Dashboard", type: :request do
       get broker_dashboard_path
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Meus imóveis: 2", "Disponíveis: 1")
+      expect(response.body).to include(
+        "Dashboard do Corretor",
+        "Meus imóveis",
+        "Imóveis disponíveis",
+        "Cadastrar Novo Imóvel"
+      )
+      expect(response.body.scan("card-stat-value\">2").size).to eq(1)
+      expect(response.body.scan("card-stat-value\">1").size).to eq(1)
     end
 
     it "denies access to viewers" do

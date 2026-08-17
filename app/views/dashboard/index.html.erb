@@ -1,9 +1,29 @@
-<section class="dashboard-page">
-  <h1>Dashboard administrativo</h1>
-  <p>Total de imóveis: <%= @total_properties %></p>
-  <ul>
-    <% @properties_by_status.each do |status, total| %>
-      <li><%= status %>: <%= total %></li>
+<section class="dashboard-page" aria-labelledby="admin-dashboard-title">
+  <header class="page-header">
+    <h1 id="admin-dashboard-title">Dashboard Administrativo</h1>
+    <p>Acompanhe uma visão geral dos imóveis cadastrados na plataforma.</p>
+  </header>
+
+  <div class="dashboard-cards">
+    <article class="card-stat card-stat-total">
+      <h2>Total de imóveis</h2>
+      <p class="card-stat-value"><%= @total_properties %></p>
+    </article>
+
+    <% Property.statuses.keys.each do |status| %>
+      <article class="card-stat card-stat-<%= status %>">
+        <h2><%= status.humanize %></h2>
+        <p class="card-stat-value"><%= @properties_by_status.fetch(status, 0) %></p>
+      </article>
     <% end %>
-  </ul>
+  </div>
+
+  <section class="dashboard-chart" aria-labelledby="admin-chart-title">
+    <h2 id="admin-chart-title">Imóveis por status</h2>
+    <div class="chart-container">
+      <canvas id="adminPropertiesChart">
+        Seu navegador não oferece suporte à exibição do gráfico.
+      </canvas>
+    </div>
+  </section>
 </section>
