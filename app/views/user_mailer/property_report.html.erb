@@ -1,0 +1,14 @@
+<main>
+  <h1>Relatório de imóveis</h1>
+
+  <p>Olá, <%= @user.name %>.</p>
+  <p>Confira o resumo atual da carteira do Goiás Real Estate:</p>
+
+  <dl>
+    <dt>Total de imóveis cadastrados</dt>
+    <dd><%= @properties_count %></dd>
+
+    <dt>Imóveis disponíveis</dt>
+    <dd><%= @available_count %></dd>
+  </dl>
+</main>

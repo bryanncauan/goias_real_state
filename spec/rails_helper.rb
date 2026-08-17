@@ -65,8 +65,15 @@ RSpec.configure do |config|
 
   # Permite usar create(:user) em vez de FactoryBot.create(:user).
   config.include FactoryBot::Syntax::Methods
+  config.include ActiveJob::TestHelper
   config.include Devise::Test::IntegrationHelpers, type: :request
   config.include Devise::Test::ControllerHelpers, type: :controller
+
+  config.before do
+    clear_enqueued_jobs
+    clear_performed_jobs
+    ActionMailer::Base.deliveries.clear
+  end
 
   # Filter lines from Rails gems in backtraces.
   config.filter_rails_from_backtrace!

@@ -14,4 +14,12 @@ class User < ApplicationRecord
   has_many :favorited_properties, through: :favorites, source: :property
 
   validates :name, :role, presence: true
+
+  after_commit :enqueue_welcome_email, on: :create
+
+  private
+
+  def enqueue_welcome_email
+    SendWelcomeEmailJob.perform_later(id)
+  end
 end
