@@ -8,31 +8,41 @@
     <p class="property-price"><%= @property.formatted_price %></p>
   </header>
 
-  <section class="property-description" aria-labelledby="description-title">
-    <h2 id="description-title">Descrição</h2>
-    <p><%= @property.description %></p>
-  </section>
+  <div class="property-details-grid">
+    <section class="property-media" aria-label="Fotos do imóvel">
+      <div class="property-image-placeholder" role="img" aria-label="Fotos ainda não disponíveis">
+        <span>Fotos em breve</span>
+      </div>
+    </section>
 
-  <section class="property-information" aria-labelledby="information-title">
-    <h2 id="information-title">Informações do imóvel</h2>
-    <dl class="property-information-grid">
-      <div><dt>Tipo</dt><dd><%= @property.property_type.humanize %></dd></div>
-      <div><dt>Status</dt><dd><%= @property.status.humanize %></dd></div>
-      <div><dt>Quartos</dt><dd><%= @property.bedrooms %></dd></div>
-      <div><dt>Banheiros</dt><dd><%= @property.bathrooms %></dd></div>
-      <div><dt>Área</dt><dd><%= @property.area %> m²</dd></div>
-      <div><dt>Corretor responsável</dt><dd><%= @property.broker.name %></dd></div>
-    </dl>
-  </section>
+    <div class="property-details-content">
+      <section class="property-description" aria-labelledby="description-title">
+        <h2 id="description-title">Descrição</h2>
+        <p><%= @property.description %></p>
+      </section>
 
-  <section class="property-address" aria-labelledby="address-title">
-    <h2 id="address-title">Endereço</h2>
-    <address><%= @property.full_address %></address>
+      <section class="property-information" aria-labelledby="information-title">
+        <h2 id="information-title">Informações do imóvel</h2>
+        <dl class="property-information-grid">
+          <div><dt>Tipo</dt><dd><%= @property.property_type.humanize %></dd></div>
+          <div><dt>Status</dt><dd><%= @property.status.humanize %></dd></div>
+          <div><dt>Quartos</dt><dd><%= @property.bedrooms %></dd></div>
+          <div><dt>Banheiros</dt><dd><%= @property.bathrooms %></dd></div>
+          <div><dt>Área</dt><dd><%= @property.area %> m²</dd></div>
+          <div><dt>Corretor responsável</dt><dd><%= @property.broker.name %></dd></div>
+        </dl>
+      </section>
 
-    <% if @property.latitude.present? && @property.longitude.present? %>
-      <p>Coordenadas: <%= @property.latitude %>, <%= @property.longitude %></p>
-    <% end %>
-  </section>
+      <section class="property-address" aria-labelledby="address-title">
+        <h2 id="address-title">Endereço</h2>
+        <address><%= @property.full_address %></address>
+
+        <% if @property.latitude.present? && @property.longitude.present? %>
+          <p>Coordenadas: <%= @property.latitude %>, <%= @property.longitude %></p>
+        <% end %>
+      </section>
+    </div>
+  </div>
 
   <footer class="property-actions">
     <%= link_to "Voltar para imóveis", properties_path, class: "button button-secondary" %>

@@ -38,6 +38,7 @@ RSpec.describe "Properties", type: :request do
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Casa no Centro", property.broker.name)
+      expect(response.body).to include("property-details-grid", "property-media")
       expect(response.body).to include("Favoritar", "data-turbo=\"false\"")
       expect(response.body).not_to include("data-controller=\"favorite\"")
       expect(response.body).not_to include("Editar", "Excluir")
