@@ -125,6 +125,20 @@
     </div>
   </fieldset>
 
+  <fieldset class="form-section">
+    <legend>Fotos do imóvel</legend>
+
+    <div class="form-group">
+      <%= f.label :photos, "Selecione uma ou mais imagens" %>
+      <%= f.file_field :photos,
+                       multiple: true,
+                       direct_upload: true,
+                       accept: "image/*",
+                       class: "file-input" %>
+      <p class="form-help">Você pode selecionar várias fotos de uma só vez.</p>
+    </div>
+  </fieldset>
+
   <div class="form-actions">
     <%= f.submit "Salvar Imóvel", class: "btn btn-primary" %>
   </div>

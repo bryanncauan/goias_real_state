@@ -119,6 +119,24 @@ RSpec.describe "Properties", type: :request do
       expect(response).to have_http_status(:unprocessable_content)
     end
 
+    it "attaches and displays uploaded property photos" do
+      sign_in broker
+      photo = fixture_file_upload("property.svg", "image/svg+xml")
+
+      post properties_path,
+           params: { property: valid_attributes.merge(photos: [ photo ]) }
+
+      created_property = Property.last
+      expect(created_property.photos.count).to eq(1)
+
+      follow_redirect!
+      expect(response.body).to include(
+        "property-photos-grid",
+        "property-photo-image",
+        "property.svg"
+      )
+    end
+
     it "prevents a viewer from creating a property" do
       sign_in viewer
 
@@ -149,7 +167,9 @@ RSpec.describe "Properties", type: :request do
         "Informações básicas",
         "Detalhes e valores",
         "Endereço",
+        "Fotos do imóvel",
         "zipcode-input",
+        "data-direct-upload-url",
         "data-controller=\"address\"",
         "data-address-target=\"zipCode\"",
         "blur-&gt;address#fetchAddress",

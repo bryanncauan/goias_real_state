@@ -77,7 +77,8 @@ class PropertiesController < ApplicationController
     params.require(:property).permit(
       :title, :description, :price, :bedrooms, :bathrooms, :area,
       :address_street, :address_number, :address_neighborhood, :address_city,
-      :address_state, :address_zip_code, :status, :property_type
+      :address_state, :address_zip_code, :status, :property_type,
+      photos: []
     )
   end
 end

@@ -4,6 +4,7 @@ class Property < ApplicationRecord
 
   belongs_to :broker, class_name: "User", inverse_of: :properties
   has_many :favorites, dependent: :destroy
+  has_many_attached :photos
 
   validates :title, :description, :price, :area, presence: true
   validates :address_street,

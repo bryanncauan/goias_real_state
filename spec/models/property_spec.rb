@@ -6,6 +6,7 @@ RSpec.describe Property, type: :model do
   describe "associations" do
     it { is_expected.to belong_to(:broker).class_name("User") }
     it { is_expected.to have_many(:favorites).dependent(:destroy) }
+    it { is_expected.to have_many_attached(:photos) }
   end
 
   describe "validations" do

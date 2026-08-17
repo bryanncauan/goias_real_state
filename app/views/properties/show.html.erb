@@ -10,9 +10,21 @@
 
   <div class="property-details-grid">
     <section class="property-media" aria-label="Fotos do imóvel">
-      <div class="property-image-placeholder" role="img" aria-label="Fotos ainda não disponíveis">
-        <span>Fotos em breve</span>
-      </div>
+      <% if @property.photos.attached? %>
+        <div class="property-photos-grid">
+          <% @property.photos.each_with_index do |photo, index| %>
+            <figure class="property-photo">
+              <%= image_tag photo,
+                            alt: "Foto #{index + 1} de #{@property.title}",
+                            class: "property-photo-image" %>
+            </figure>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="property-image-placeholder" role="img" aria-label="Fotos ainda não disponíveis">
+          <span>Fotos em breve</span>
+        </div>
+      <% end %>
     </section>
 
     <div class="property-details-content">
