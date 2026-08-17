@@ -40,6 +40,7 @@ Rails.application.configure do
   config.action_mailer.raise_delivery_errors = false
 
   config.action_mailer.perform_caching = false
+  config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
@@ -59,8 +60,11 @@ Rails.application.configure do
   # Highlight code that enqueued background job in logs.
   config.active_job.verbose_enqueue_logs = true
 
+  # Process background jobs with Sidekiq instead of the in-process adapter.
+  config.active_job.queue_adapter = :sidekiq
+
   # Suppress logger output for asset requests.
-  config.assets.quiet = true
+  # config.assets.quiet = true
 
   # Raises error for missing translations.
   # config.i18n.raise_on_missing_translations = true
@@ -73,4 +77,18 @@ Rails.application.configure do
 
   # Raise error when a before_action's only/except options reference missing actions
   config.action_controller.raise_on_missing_callback_actions = true
+
+  # ================================================
+  # CONFIGURAÇÃO DO BULLET - DETECÇÃO DE N+1 QUERIES
+  # ================================================
+  # O Bullet ajuda a identificar consultas N+1 e outras ineficiências
+  # Isso é CRÍTICO para um desenvolvedor Pleno que se preocupa com performance
+  config.after_initialize do
+    Bullet.enable        = true
+    Bullet.alert         = true  # Exibe um popup no navegador se houver N+1
+    Bullet.bullet_logger = true  # Salva no log (log/bullet.log)
+    Bullet.console       = true  # Mostra no console do navegador
+    Bullet.rails_logger  = true  # Adiciona os avisos no log normal do Rails
+    Bullet.add_footer    = true  # Adiciona um rodapé nas páginas com informações
+  end
 end

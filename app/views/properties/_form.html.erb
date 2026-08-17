@@ -1,0 +1,29 @@
+<%= form_with model: property do |form| %>
+  <% if property.errors.any? %>
+    <section aria-label="Erros de validação">
+      <h2><%= pluralize(property.errors.count, "erro") %> impediram o cadastro:</h2>
+      <ul>
+        <% property.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <p><%= form.label :title, "Título" %><br><%= form.text_field :title, required: true %></p>
+  <p><%= form.label :description, "Descrição" %><br><%= form.text_area :description, required: true %></p>
+  <p><%= form.label :price, "Preço" %><br><%= form.number_field :price, min: 0, step: 0.01, required: true %></p>
+  <p><%= form.label :property_type, "Tipo" %><br><%= form.select :property_type, Property.property_types.keys %></p>
+  <p><%= form.label :status, "Status" %><br><%= form.select :status, Property.statuses.keys %></p>
+  <p><%= form.label :bedrooms, "Quartos" %><br><%= form.number_field :bedrooms, min: 0 %></p>
+  <p><%= form.label :bathrooms, "Banheiros" %><br><%= form.number_field :bathrooms, min: 0 %></p>
+  <p><%= form.label :area, "Área (m²)" %><br><%= form.number_field :area, min: 0, step: 0.01, required: true %></p>
+  <p><%= form.label :address_street, "Rua" %><br><%= form.text_field :address_street, required: true %></p>
+  <p><%= form.label :address_number, "Número" %><br><%= form.text_field :address_number %></p>
+  <p><%= form.label :address_neighborhood, "Bairro" %><br><%= form.text_field :address_neighborhood, required: true %></p>
+  <p><%= form.label :address_city, "Cidade" %><br><%= form.text_field :address_city, required: true %></p>
+  <p><%= form.label :address_state, "Estado" %><br><%= form.text_field :address_state, required: true %></p>
+  <p><%= form.label :address_zip_code, "CEP" %><br><%= form.text_field :address_zip_code, required: true %></p>
+
+  <%= form.submit %>
+<% end %>

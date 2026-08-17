@@ -1,0 +1,9 @@
+<main>
+  <h1>Dashboard administrativo</h1>
+  <p>Total de imóveis: <%= @total_properties %></p>
+  <ul>
+    <% @properties_by_status.each do |status, total| %>
+      <li><%= status %>: <%= total %></li>
+    <% end %>
+  </ul>
+</main>

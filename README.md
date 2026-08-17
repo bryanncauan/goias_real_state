@@ -1,24 +1,54 @@
-# README
+# Goiás Real Estate
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Base Rails 7.1 do projeto imobiliário, com PostgreSQL, Redis, Sidekiq e RSpec.
 
-Things you may want to cover:
+## Requisitos
 
-* Ruby version
+- Ruby 3.2.0 e Bundler 4.0.18
+- Docker Desktop (PostgreSQL e Redis)
 
-* System dependencies
+## Preparação
 
-* Configuration
+```bash
+docker compose up -d
+bundle install
+bin/rails db:prepare
+```
 
-* Database creation
+Por padrão, o PostgreSQL fica em `localhost:5435` e o Redis em
+`localhost:6379`. As conexões podem ser alteradas com `DB_HOST`, `DB_PORT`,
+`DB_USERNAME`, `DB_PASSWORD` e `REDIS_URL`.
 
-* Database initialization
+## Executar
 
-* How to run the test suite
+Em dois terminais separados:
 
-* Services (job queues, cache servers, search engines, etc.)
+```bash
+bin/rails server
+bundle exec sidekiq -C config/sidekiq.yml
+```
 
-* Deployment instructions
+A aplicação estará em <http://localhost:3000> e o painel inicial do Sidekiq em
+<http://localhost:3000/sidekiq>.
 
-* ...
+## Testes
+
+```bash
+bundle exec rspec
+```
+
+O SimpleCov gera o relatório em `coverage/index.html` e exige cobertura mínima
+de 90%.
+
+## Dados de demonstração
+
+O seed recria os dados do ambiente de desenvolvimento. Não o execute sobre um
+banco que contenha informações que precisem ser preservadas.
+
+```bash
+bin/rails db:seed
+```
+
+Ele cria 1 administrador, 5 corretores, 10 clientes, 50 imóveis e 30 favoritos.
+O acesso administrativo inicial é `admin@goiasrealestate.com.br`, com a senha
+`password123`.

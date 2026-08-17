@@ -1,0 +1,6 @@
+<main>
+  <h1>Meus imóveis</h1>
+  <%= render @properties %>
+  <%= paginate @properties %>
+  <%= link_to "Novo imóvel", new_property_path %>
+</main>

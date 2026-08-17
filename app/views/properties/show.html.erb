@@ -1,0 +1,12 @@
+<main>
+  <h1><%= @property.title %></h1>
+  <p><%= @property.description %></p>
+  <p><strong>Preço:</strong> <%= @property.formatted_price %></p>
+  <p><strong>Endereço:</strong> <%= @property.full_address %></p>
+  <p><strong>Quartos:</strong> <%= @property.bedrooms %></p>
+  <p><strong>Banheiros:</strong> <%= @property.bathrooms %></p>
+  <p><strong>Área:</strong> <%= @property.area %> m²</p>
+  <p><strong>Corretor:</strong> <%= @property.broker.name %></p>
+
+  <%= link_to "Voltar", properties_path %>
+</main>
